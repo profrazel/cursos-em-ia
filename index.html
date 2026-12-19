@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfólio | Programação com IA Generativa</title>
+    <!-- Carregando Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Fonte Space Grotesk (idêntica ao design de referência) + Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Space Grotesk"', 'Inter', 'sans-serif'],
+                        body: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            lime: '#B9FF66',
+                            dark: '#191A23',
+                            gray: '#F3F3F3',
+                        }
+                    },
+                    boxShadow: {
+                        'brutal': '0px 5px 0px 0px #191A23',
+                        'brutal-hover': '0px 2px 0px 0px #191A23',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Estilos customizados para complementar o visual Neo-Brutalista Limpo */
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            color: #191A23;
+            background-color: #FFFFFF;
+            overflow-x: hidden;
+        }
+
+        .card-brutal {
+            border: 1px solid #191A23;
+            box-shadow: 0px 5px 0px 0px #191A23;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .card-brutal:hover {
+            transform: translateY(3px);
+            box-shadow: 0px 2px 0px 0px #191A23;
+        }
+
+        .accordion-content {
+            transition: max-height 0.35s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease, padding 0.3s ease;
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+        }
+
+        .accordion-item.active .accordion-content {
+            max-height: 300px;
+            opacity: 1;
+            padding-top: 1.5rem;
+        }
+
+        .accordion-item.active {
+            background-color: #B9FF66;
+        }
+
+        /* Animação sutil para os elementos da ilustração Hero */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+        .animate-float {
+            animation: floatSlow 4s ease-in-out infinite;
+        }
+        .animate-float-delayed {
+            animation: floatSlow 5s ease-in-out 1.5s infinite;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-brand-lime selection:text-brand-dark">
+
+    <!-- ==================== NAVBAR ==================== -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-sm border-b border-transparent transition-all" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20 md:h-24">
+                <!-- Logo -->
+                <a href="#" class="flex items-center gap-2.5 group">
+                    <!-- Estrela 4 pontas icônica do design -->
+                    <svg class="w-8 h-8 text-brand-dark transition-transform duration-500 group-hover:rotate-90" viewBox="0 0 36 36" fill="currentColor">
+                        <path d="M18 0C18 11.5 24.5 18 36 18C24.5 18 18 24.5 18 36C18 24.5 11.5 18 0 18C11.5 18 18 11.5 18 0Z"/>
+                    </svg>
+                    <span class="text-2xl md:text-3xl font-bold tracking-tight">GenAI.Dev</span>
+                </a>
+
+                <!-- Menu Desktop -->
+                <nav class="hidden md:flex items-center gap-8 text-base lg:text-lg font-medium">
+                    <a href="#sobre" class="hover:underline decoration-brand-lime decoration-4 underline-offset-4">Sobre o Curso</a>
+                    <a href="#projetos" class="hover:underline decoration-brand-lime decoration-4 underline-offset-4">Projetos</a>
+                    <a href="#estudos" class="hover:underline decoration-brand-lime decoration-4 underline-offset-4">Destaques</a>
+                    <a href="#processo" class="hover:underline decoration-brand-lime decoration-4 underline-offset-4">Metodologia</a>
+                    <a href="#contato" class="px-6 py-3 rounded-xl border border-brand-dark hover:bg-brand-lime transition-colors duration-200 font-medium">
+                        Entrar em contato
+                    </a>
+                </nav>
+
+                <!-- Botão Menu Mobile -->
+                <button id="mobile-menu-btn" aria-label="Abrir Menu" class="md:hidden p-2 rounded-lg border border-brand-dark hover:bg-brand-lime transition-colors">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menu Mobile Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-brand-dark px-6 py-6 space-y-4">
+            <a href="#sobre" class="block text-lg font-medium hover:text-black">Sobre o Curso</a>
+            <a href="#projetos" class="block text-lg font-medium hover:text-black">Projetos</a>
+            <a href="#estudos" class="block text-lg font-medium hover:text-black">Destaques</a>
+            <a href="#processo" class="block text-lg font-medium hover:text-black">Metodologia</a>
+            <a href="#contato" class="block text-center w-full py-3 rounded-xl border border-brand-dark bg-brand-lime font-semibold">
+                Entrar em contato
+            </a>
+        </div>
+    </header>
+
+    <main>
+        <!-- ==================== HERO SECTION ==================== -->
+        <section id="sobre" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-12 md:py-16">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+                
+                <!-- Coluna Texto -->
+                <div class="lg:col-span-6 space-y-6 md:space-y-8">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-gray border border-brand-dark text-sm font-medium">
+                        <span class="w-2.5 h-2.5 rounded-full bg-brand-lime border border-brand-dark"></span>
+                        Portfólio • Programação com IA Generativa
+                    </div>
+                    
+                    <h1 class="text-4xl sm:text-5xl lg:text-[56px] font-bold leading-[1.12] tracking-tight">
+                        Construindo o futuro com código e IA Generativa
+                    </h1>
+                    
+                    <p class="text-base sm:text-lg text-gray-700 font-body leading-relaxed max-w-xl">
+                        Explore minha jornada prática desenvolvendo agentes autônomos, sistemas RAG, aplicações multimodais e automações inteligentes utilizando Modelos de Linguagem de Grande Escala (LLMs).
+                    </p>
+                    
+                    <div class="flex flex-wrap gap-4 pt-2">
+                        <a href="#projetos" class="px-8 py-4 rounded-2xl bg-brand-dark text-white text-lg font-medium hover:bg-brand-lime hover:text-brand-dark border border-brand-dark transition-all duration-200">
+                            Explorar Projetos
+                        </a>
+                        <a href="#processo" class="px-8 py-4 rounded-2xl bg-white text-brand-dark text-lg font-medium border border-brand-dark hover:bg-brand-gray transition-all duration-200">
+                            Como eu desenvolvo
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Coluna Ilustração Vetorial (Inspirada no Megafone do Modelo) -->
+                <div class="lg:col-span-6 flex justify-center">
+                    <svg class="w-full max-w-lg h-auto" viewBox="0 0 520 440" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Órbitas Elípticas -->
+                        <ellipse cx="260" cy="240" rx="210" ry="65" transform="rotate(-18 260 240)" stroke="#191A23" stroke-width="1.5"/>
+                        <ellipse cx="260" cy="265" rx="190" ry="55" transform="rotate(-18 260 265)" stroke="#191A23" stroke-width="1.5" stroke-dasharray="6 6"/>
+                        
+                        <!-- Estrelas decorativas -->
+                        <path d="M95 310C95 328 105 338 123 338C105 338 95 348 95 366C95 348 85 338 67 338C85 338 95 328 95 310Z" fill="#191A23"/>
+                        <path d="M420 350C420 362 427 369 439 369C427 369 420 376 420 388C420 376 413 369 401 369C413 369 420 362 420 350Z" fill="#B9FF66" stroke="#191A23" stroke-width="1.5"/>
+                        
+                        <!-- Círculos sólidos -->
+                        <circle cx="85" cy="115" r="18" fill="#191A23"/>
+                        <circle cx="135" cy="95" r="8" fill="#B9FF66" stroke="#191A23" stroke-width="1.5"/>
+                        <circle cx="330" cy="375" r="10" fill="#B9FF66" stroke="#191A23" stroke-width="1.5"/>
+
+                        <!-- Megafone / Difusor de IA Central -->
+                        <g transform="translate(145, 110) rotate(-15)">
+                            <!-- Cabo -->
+                            <rect x="42" y="110" width="22" height="68" rx="6" fill="#191A23"/>
+                            <!-- Corpo traseiro -->
+                            <path d="M20 75C20 63.9543 28.9543 55 40 55H75V125H40C28.9543 125 20 116.046 20 105V75Z" fill="#B9FF66" stroke="#191A23" stroke-width="2.5"/>
+                            <!-- Cone principal -->
+                            <path d="M75 55L185 15V165L75 125V55Z" fill="#FFFFFF" stroke="#191A23" stroke-width="2.5" stroke-linejoin="round"/>
+                            <!-- Boca do megafone -->
+                            <ellipse cx="185" cy="90" rx="22" ry="75" fill="#F3F3F3" stroke="#191A23" stroke-width="2.5"/>
+                            <!-- Núcleo emissor -->
+                            <ellipse cx="185" cy="90" rx="10" ry="32" fill="#B9FF66" stroke="#191A23" stroke-width="2"/>
+                            <!-- Detalhe lateral -->
+                            <rect x="35" y="75" width="25" height="8" rx="4" fill="#191A23"/>
+                        </g>
+
+                        <!-- Badges Flutuantes (Ícones de IA / Código) -->
+                        <!-- Badge 1: Prompt / Sparkles -->
+                        <g class="animate-float">
+                            <circle cx="385" cy="95" r="24" fill="#191A23"/>
+                            <path d="M385 83L388 92L397 95L388 98L385 107L382 98L373 95L382 92L385 83Z" fill="#B9FF66"/>
+                        </g>
+
+                        <!-- Badge 2: Código </> -->
+                        <g class="animate-float-delayed">
+                            <circle cx="445" cy="135" r="22" fill="#B9FF66" stroke="#191A23" stroke-width="2"/>
+                            <text x="433" y="141" fill="#191A23" font-family="monospace" font-weight="bold" font-size="16">&lt;/&gt;</text>
+                        </g>
+
+                        <!-- Badge 3: Neural / Play -->
+                        <g class="animate-float">
+                            <circle cx="455" cy="205" r="24" fill="#191A23"/>
+                            <circle cx="455" cy="205" r="7" stroke="#FFFFFF" stroke-width="2"/>
+                            <line x1="455" y1="191" x2="455" y2="198" stroke="#B9FF66" stroke-width="2"/>
+                            <line x1="455" y1="212" x2="455" y2="219" stroke="#B9FF66" stroke-width="2"/>
+                            <line x1="441" y1="205" x2="448" y2="205" stroke="#B9FF66" stroke-width="2"/>
+                            <line x1="462" y1="205" x2="469" y2="205" stroke="#B9FF66" stroke-width="2"/>
+                        </g>
+
+                        <!-- Badge 4: Chat / LLM -->
+                        <g class="animate-float-delayed">
+                            <circle cx="425" cy="275" r="23" fill="#B9FF66" stroke="#191A23" stroke-width="2"/>
+                            <rect x="415" y="267" width="20" height="14" rx="4" fill="#191A23"/>
+                            <circle cx="421" cy="274" r="1.5" fill="#B9FF66"/>
+                            <circle cx="425" cy="274" r="1.5" fill="#B9FF66"/>
+                            <circle cx="429" cy="274" r="1.5" fill="#B9FF66"/>
+                        </g>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Barra de Tecnologias & Ferramentas (Equivalente aos Logos da Referência) -->
+            <div class="mt-14 pt-8 border-t border-gray-200">
+                <p class="text-xs uppercase tracking-widest text-gray-500 font-semibold mb-6 text-center md:text-left">Stack & Modelos utilizados no curso</p>
+                <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-6 items-center justify-items-center opacity-80">
+                    <div class="flex items-center gap-2 font-bold text-xl tracking-tight grayscale hover:grayscale-0 transition">
+                        <span class="w-3 h-3 rounded-full bg-brand-dark"></span> Python
+                    </div>
+                    <div class="flex items-center gap-2 font-bold text-xl tracking-tight grayscale hover:grayscale-0 transition">
+                        <span class="px-1.5 py-0.5 bg-brand-dark text-white text-xs rounded">AI</span> Gemini API
+                    </div>
+                    <div class="flex items-center gap-2 font-bold text-xl tracking-tight grayscale hover:grayscale-0 transition">
+                        🦜 LangChain
+                    </div>
+                    <div class="flex items-center gap-2 font-bold text-xl tracking-tight grayscale hover:grayscale-0 transition">
+                        ⚡ OpenAI
+                    </div>
+                    <div class="flex items-center gap-2 font-bold text-xl tracking-tight grayscale hover:grayscale-0 transition">
+                        🤗 HuggingFace
+                    </div>
+                    <div class="flex items-center gap-2 font-bold text-xl tracking-tight grayscale hover:grayscale-0 transition">
+                        🔷 VectorDB
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== SEÇÃO PROJETOS (CARDS ESTILO SERVICES) ==================== -->
+        <section id="projetos" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24">
+            <!-- Cabeçalho da Seção com Etiqueta Verde Limão -->
+            <div class="flex flex-col md:flex-row md:items-center gap-6 mb-10">
+                <h2 class="inline-block self-start px-3 py-1 rounded-lg bg-brand-lime text-3xl sm:text-4xl font-bold tracking-tight">
+                    Projetos
+                </h2>
+                <p class="text-gray-700 font-body max-w-2xl text-base sm:text-lg">
+                    Aplicações práticas desenvolvidas ao longo dos módulos do curso, combinando engenharia de prompts, arquiteturas RAG, visão computacional e agentes autônomos.
+                </p>
+            </div>
+
+            <!-- Filtros Interativos -->
+            <div class="flex flex-wrap gap-2.5 mb-10" id="project-filters">
+                <button data-filter="all" class="filter-btn active px-5 py-2 rounded-full border border-brand-dark bg-brand-dark text-white text-sm font-medium transition-all">
+                    Todos os Projetos (6)
+                </button>
+                <button data-filter="rag" class="filter-btn px-5 py-2 rounded-full border border-brand-dark bg-white text-brand-dark hover:bg-brand-lime text-sm font-medium transition-all">
+                    RAG & Dados
+                </button>
+                <button data-filter="agentes" class="filter-btn px-5 py-2 rounded-full border border-brand-dark bg-white text-brand-dark hover:bg-brand-lime text-sm font-medium transition-all">
+                    Agentes Autônomos
+                </button>
+                <button data-filter="multimodal" class="filter-btn px-5 py-2 rounded-full border border-brand-dark bg-white text-brand-dark hover:bg-brand-lime text-sm font-medium transition-all">
+                    Multimodal & Visão
+                </button>
+            </div>
+
+            <!-- Grid de Cards (Alternando Cinza, Verde Limão e Preto como na imagem) -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8" id="projects-grid">
+                
+                <!-- Projeto 1: Card Cinza Claro + Etiqueta Verde -->
+                <article data-category="rag" class="project-card card-brutal rounded-[36px] bg-brand-gray p-8 sm:p-10 flex flex-col justify-between min-h-[290px]">
+                    <div class="flex justify-between items-start gap-4">
+                        <div class="space-y-1">
+                            <span class="inline-block px-2.5 py-0.5 rounded-md bg-brand-lime text-2xl sm:text-3xl font-bold leading-snug">
+                                Assistente RAG
+                            </span>
+                            <br>
+                            <span class="inline-block px-2.5 py-0.5 rounded-md bg-brand-lime text-2xl sm:text-3xl font-bold leading-snug">
+                                Documentos PDF
+                            </span>
+                        </div>
+                        <!-- Ilustração Minimalista -->
+                        <div class="w-24 h-24 sm:w-32 sm:h-32 shrink-0 flex items-center justify-center">
+                            <svg viewBox="0 0 120 120" class="w-full h-full" fill="none">
+                                <rect x="20" y="15" width="60" height="78" rx="8" fill="#FFFFFF" stroke="#191A23" stroke-width="2.5"/>
+                                <line x1="32" y1="35" x2="68" y2="35" stroke="#191A23" stroke-width="2.5" stroke-linecap="round"/>
+                                <line x1="32" y1="48" x2="60" y2="48" stroke="#191A23" stroke-width="2.5" stroke-linecap="round"/>
+                                <line x1="32" y1="61" x2="52" y2="61" stroke="#191A23" stroke-width="2.5" stroke-linecap="round"/>
+                                <circle cx="78" cy="78" r="22" fill="#B9FF66" stroke="#191A23" stroke-width="2.5"/>
+                                <path d="M94 94L106 106" stroke="#191A23" stroke-width="4" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 flex items-center justify-between">
+                        <button onclick="openProjectModal(0)" class="inline-flex items-center gap-3 group cursor-pointer">
+                            <span class="w-10 h-10 rounded-full bg-brand-dark text-brand-lime flex items-center justify-center transition-transform group-hover:rotate-45">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M7 17L17 7M17 7H8M17 7V16"/>
+                                </svg>
+                            </span>
+                            <span class="text-lg font-medium group-hover:underline">Ver detalhes & código</span>
+                        </button>
+                        <span class="text-xs font-mono px-2.5 py-1 rounded-full border border-brand-dark bg-white">Módulo 01</span>
+                    </div>
+                </article>
+
+                <!-- Projeto 2: Card Verde Limão + Etiqueta Branca -->
+                <article data-category="agentes" class="project-card card-brutal rounded-[36px] bg-brand-lime p-8 sm:p-10 flex flex-col justify-between min-h-[290px]">
+                    <div class="flex justify-between items-start gap-4">
+                        <div class="space-y-1">
+                            <span class="inline-block px-2.5 py-0.5 rounded-md bg-white text-2xl sm:text-3xl font-bold leading-snug">
+                                Agente Autônomo
+                            </span>
+                            <br>
+                            <span class="inline-block px-2.5 py-0.5 rounded-md bg-white text-2xl sm:text-3xl font-bold leading-snug">
+                                Code Reviewer
+                            </span>
+                        </div>
+                        <div class="w-24 h-24 sm:w-32 sm:h-32 shrink-0 flex items-center justify-center">
+                            <svg viewBox="0 0 120 120" class="w-full h-full" fill="none">
+                                <rect x="14" y="22" width="92" height="68" rx="10" fill="#FFFFFF" stroke="#191A23" stroke-width="2.5"/>
+                                <circle cx="26" cy="33" r="3" fill="#191A23"/>
+                                <circle cx="36" cy="33" r="3" fill="#191A23"/>
+                                <path d="M42 54L32 62L42 70" stroke="#191A23" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M78 54L88 62L78 70" stroke="#191A23" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                                <line x1="65" y1="50" x2="55" y2="74" stroke="#191A23" stroke-width="3" stroke-linecap="round"/>
+                                <circle cx="92" cy="88" r="16" fill="#191A23"/>
+                                <path d="M86 88L90 92L99 83" stroke="#B9FF66" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 flex items-center justify-between">
+                        <button onclick="openProjectModal(1)" class="inline-flex items-center gap-3 group cursor-pointer">
+                            <span class="w-10 h-10 rounded-full bg-brand-dark text-brand-lime flex items-center justify-center transition-transform group-hover:rotate-45">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M7 17L17 7M17 7H8M17 7V16"/>
+                                </svg>
+                            </span>
+                            <span class="text-lg font-medium group-hover:underline">Ver detalhes & código</span>
+                        </button>
+                        <span class="text-xs font-mono px-2.5 py-1 rounded-full border border-brand-dark bg-white">Módulo 02</span>
+                    </div>
+                </article>
+
+                <!-- Projeto 3: Card Preto Profundo + Etiqueta Branca -->
+                <article data-category="multimodal" class="project-card card-brutal rounded-[36px] bg-brand-dark text-white p-8 sm:p-10 flex flex-col justify-between min-h-[290px]">
+                    <div class="flex justify-between items-start gap-4">
+                        <div class="space-y-1">
+                            <span class="inline-block px-2.5 py-0.5 rounded-md bg-white text-brand-dark text-2xl sm:text-3xl font-bold leading-snug">
+                                Gerador Multimodal
+                            </span>
+                            <br>
+                            <span class="inline-block px-2.5 py-0.5 rounded-md bg-white text-brand-dark text-2xl sm:text-3xl font-bold leading-snug">
+                                Visão & Áudio
+                            </span>
+                        </div>
+                        <div class="w-24 h-24 sm:w-32 sm:h-32 shrink-0 flex items-center justify-center">
+                            <svg viewBox="0 0 120 120" class="w-full h-full" fill="none">
+                                <rect x="18" y="24" width="84" height="72" rx="12" fill="#292A32" stroke="#FFFFFF" stroke-width="2"/>
+                                <circle cx="60" cy="60" r="20" fill="#B9FF66"/>
+                                <circle cx="60" cy="60" r="8" fill="#191A23"/>
+                                <rect x="78" y="34" width="12" height="8" rx="2" fill="#FFFFFF"/>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 flex items-center justify-between">
+                        <button onclick="openProjectModal(2)" class="inline-flex items-center gap-3 group cursor-pointer">
+                            <span class="w-10 h-10 rounded-full bg-white text-brand-dark flex items-center justify-center transition-transform group-hover:rotate-45">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M7 17L17 7M17 7H8M17 7V16"/>
+                                </svg>
+                            </span>
+                            <span class="text-lg font-medium text-white group-hover:underline">Ver detalhes & código</span>
+                        </button>
+                        <span class="text-xs font-mono px-2.5 py-1 rounded-full border border-white/30 text-brand-lime">Módulo 03</span>
+                    </div>
+                </article>
+
+                <!-- Projeto 4: Card Cinza Claro + Etiqueta Verde -->
+                <article data-category="rag" class="project-card card-brutal rounded-[36px] bg-brand-gray p-8 sm:p-10 flex flex-col justify-between min-h-[290px]">
+                    <div class="flex justify-between items-start gap-4">
+                        <div class="space-y-1">
+                            <span class="inline-block px-2.5 py-0.5 rounded-md bg-brand-lime text-2xl sm:text-3xl font-bold leading-snug">
+                                Text-to-SQL
+                            </span>
+                            <br>
+                            <span class="inline-block px-2.5 py-0.5 rounded-md bg-brand-lime text-2xl sm:text-3xl font-bold leading-snug">
+                                Analytics Natural
+                            </span>
+                        </div>
+                        <div class="w-24 h-24 sm:w-32 sm:h-32 shrink-0 flex items-center justify-center">
+                            <svg viewBox="0 0 120 120" class="w-full h-full" fill="none">
+                                <ellipse cx="55" cy="32" rx="34" ry="12" fill="#B9FF66" stroke="#191A23" stroke-width="2.5"/>
+                                <path d="M21 32V56C21 62.6 36.2 68 55 68C73.8 68 89 62.6 89 56V32" fill="#FFFFFF" stroke="#191A23" stroke-width="2.5"/>
+                                <path d="M21 56V80C21 86.6 36.2 92 55 92C73.8 92 89 86.6 89 80V56" fill="#FFFFFF" stroke="#191A23" stroke-width="2.5"/>
+                                <circle cx="88" cy="84" r="16" fill="#191A23"/>
+                                <path d="M82 88V82M88 88V78M94 88V84" stroke="#B9FF66" stroke-width="2.5" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 flex items-center justify-between">
+                        <button onclick="openProjectModal(3)" class="inline-flex items-center gap-3 group cursor-pointer">
+                            <span class="w-10 h-10 rounded-full bg-brand-dark text-brand-lime flex items-center justify-center transition-transform group-hover:rotate-45">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M7 17L17 7M17 7H8M17 7V16"/>
+                                </svg>
+                            </span>
+                            <span class="text-lg font-medium group-hover:underline">Ver detalhes & código</span>
+                        </button>
+                        <span class="text-xs font-mono px-2.5 py-1 rounded-full border border-brand-dark bg-white">Módulo 04</span>
+                    </div>
+                </article>
+
+                <!-- Projeto 5: Card Verde Limão + Etiqueta Branca -->
+                <article data-category="agentes" class="project-card card-brutal rounded-[36px] bg-brand-lime p-8 sm:p-10 flex flex-col justify-between min-h-[290px]">
+                    <div class="flex justify-between items-start gap-4">
+                        <div class="space-y-1">
+                            <span class="inline-block px-2.5 py-0.5 rounded-md bg-white text-2xl sm:text-3xl font-bold leading-snug">
+                                Orquestração
+                            </span>
+                            <br>
+                            <span class="inline-block px-2.5 py-0.5 rounded-md bg-white text-2xl sm:text-3xl font-bold leading-snug">
+                                Multi-Agentes
+                            </span>
+                        </div>
+                        <div class="w-24 h-24 sm:w-32 sm:h-32 shrink-0 flex items-center justify-center">
+                            <svg viewBox="0 0 120 120" class="w-full h-full" fill="none">
+                                <line x1="60" y1="30" x2="32" y2="82" stroke="#191A23" stroke-width="2.5"/>
+                                <line x1="60" y1="30" x2="88" y2="82" stroke="#191A23" stroke-width="2.5"/>
+                                <line x1="32" y1="82" x2="88" y2="82" stroke="#191A23" stroke-width="2.5"/>
+                                <circle cx="60" cy="30" r="15" fill="#191A23"/>
+                                <circle cx="32" cy="82" r="15" fill="#FFFFFF" stroke="#191A23" stroke-width="2.5"/>
+                                <circle cx="88" cy="82" r="15" fill="#FFFFFF" stroke="#191A23" stroke-width="2.5"/>
+                                <circle cx="60" cy="30" r="5" fill="#B9FF66"/>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 flex items-center justify-between">
+                        <button onclick="openProjectModal(4)" class="inline-flex items-center gap-3 group cursor-pointer">
+                            <span class="w-10 h-10 rounded-full bg-brand-dark text-brand-lime flex items-center justify-center transition-transform group-hover:rotate-45">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M7 17L17 7M17 7H8M17 7V16"/>
+                                </svg>
+                            </span>
+                            <span class="text-lg font-medium group-hover:underline">Ver detalhes & código</span>
+                        </button>
+                        <span class="text-xs font-mono px-2.5 py-1 rounded-full border border-brand-dark bg-white">Módulo 05</span>
+                    </div>
+                </article>
+
+                <!-- Projeto 6: Card Preto Profundo + Etiqueta Verde Limão -->
+                <article data-category="multimodal" class="project-card card-brutal rounded-[36px] bg-brand-dark text-white p-8 sm:p-10 flex flex-col justify-between min-h-[290px]">
+                    <div class="flex justify-between items-start gap-4">
+                        <div class="space-y-1">
+                            <span class="inline-block px-2.5 py-0.5 rounded-md bg-brand-lime text-brand-dark text-2xl sm:text-3xl font-bold leading-snug">
+                                Fine-Tuning &
+                            </span>
+                            <br>
+                            <span class="inline-block px-2.5 py-0.5 rounded-md bg-brand-lime text-brand-dark text-2xl sm:text-3xl font-bold leading-snug">
+                                Avaliação LLM
+                            </span>
+                        </div>
+                        <div class="w-24 h-24 sm:w-32 sm:h-32 shrink-0 flex items-center justify-center">
+                            <svg viewBox="0 0 120 120" class="w-full h-full" fill="none">
+                                <rect x="18" y="24" width="84" height="72" rx="12" fill="#292A32" stroke="#B9FF66" stroke-width="2"/>
+                                <path d="M32 76L50 56L66 66L88 42" stroke="#B9FF66" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <circle cx="88" cy="42" r="5" fill="#FFFFFF"/>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 flex items-center justify-between">
+                        <button onclick="openProjectModal(5)" class="inline-flex items-center gap-3 group cursor-pointer">
+                            <span class="w-10 h-10 rounded-full bg-white text-brand-dark flex items-center justify-center transition-transform group-hover:rotate-45">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M7 17L17 7M17 7H8M17 7V16"/>
+                                </svg>
+                            </span>
+                            <span class="text-lg font-medium text-white group-hover:underline">Ver detalhes & código</span>
+                        </button>
+                        <span class="text-xs font-mono px-2.5 py-1 rounded-full border border-white/30 text-brand-lime">Projeto Final</span>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- ==================== BANNER CTA (ESTILO "LET'S MAKE THINGS HAPPEN") ==================== -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="rounded-[36px] bg-brand-gray p-8 sm:p-12 md:p-14 relative overflow-hidden">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-7 space-y-5 z-10">
+                        <h3 class="text-3xl sm:text-4xl font-bold tracking-tight">
+                            Quer testar os prompts e repositórios?
+                        </h3>
+                        <p class="text-gray-700 font-body text-base sm:text-lg max-w-xl">
+                            Todos os projetos possuem documentação técnica detalhada, notebooks interativos e arquitetura modular pronta para execução local ou em nuvem.
+                        </p>
+                        <div class="pt-2">
+                            <a href="#contato" class="inline-block px-8 py-4 rounded-2xl bg-brand-dark text-white font-medium text-lg hover:bg-brand-lime hover:text-brand-dark border border-brand-dark transition-colors">
+                                Solicitar acesso ao GitHub
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Elemento Gráfico Geométrico (Inspirado no topo da imagem de referência) -->
+                    <div class="lg:col-span-5 flex justify-center lg:justify-end">
+                        <svg class="w-64 h-52" viewBox="0 0 260 210" fill="none">
+                            <ellipse cx="130" cy="115" rx="95" ry="28" stroke="#191A23" stroke-width="1.5"/>
+                            <ellipse cx="130" cy="130" rx="85" ry="24" stroke="#191A23" stroke-width="1.5"/>
+                            <!-- Esfera com olhos (estilo mascote do topo da imagem) -->
+                            <circle cx="130" cy="72" r="36" fill="#191A23"/>
+                            <ellipse cx="120" cy="68" rx="4" ry="9" fill="#FFFFFF"/>
+                            <ellipse cx="140" cy="68" rx="4" ry="9" fill="#FFFFFF"/>
+                            <!-- Estrela Verde Limão -->
+                            <path d="M130 135C130 155 142 167 162 167C142 167 130 179 130 199C130 179 118 167 98 167C118 167 130 155 130 135Z" fill="#B9FF66"/>
+                            <!-- Explosão cinza -->
+                            <polygon points="200,95 210,115 232,110 218,128 235,142 212,145 215,168 198,152 180,165 186,143 165,138 185,126 178,105 196,116" fill="#D9D9D9"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== DESTAQUES & MÉTRICAS (ESTILO CASE STUDIES DARK) ==================== -->
+        <section id="estudos" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24">
+            <div class="flex flex-col md:flex-row md:items-center gap-6 mb-12">
+                <h2 class="inline-block self-start px-3 py-1 rounded-lg bg-brand-lime text-3xl sm:text-4xl font-bold tracking-tight">
+                    Resultados & Benchmarks
+                </h2>
+                <p class="text-gray-700 font-body max-w-2xl text-base sm:text-lg">
+                    Métricas reais obtidas durante os testes de latência, precisão de respostas e redução de alucinações nos laboratórios práticos.
+                </p>
+            </div>
+
+            <!-- Bloco Preto Arredondado com 3 Colunas Divididas -->
+            <div class="rounded-[36px] bg-brand-dark text-white p-8 sm:p-12 lg:p-16">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-0 md:divide-x md:divide-gray-700">
+                    
+                    <div class="md:pr-10 space-y-6 flex flex-col justify-between">
+                        <p class="text-gray-200 font-body leading-relaxed text-base sm:text-lg">
+                            Para o <strong class="text-brand-lime">Assistente RAG Corporativo</strong>, implementamos chunking semântico com re-ranking híbrido, alcançando <strong class="text-white">94% de precisão</strong> na recuperação de trechos técnicos.
+                        </p>
+                        <button onclick="openProjectModal(0)" class="inline-flex items-center gap-2 text-brand-lime font-medium hover:underline self-start">
+                            Analisar arquitetura
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 17L17 7M17 7H8M17 7V16"/>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <div class="md:px-10 space-y-6 flex flex-col justify-between">
+                        <p class="text-gray-200 font-body leading-relaxed text-base sm:text-lg">
+                            No <strong class="text-brand-lime">Agente Code Reviewer</strong>, a automação de análise de Pull Requests reduziu o tempo de revisão inicial em <strong class="text-white">65%</strong>, detectando falhas de segurança automaticamente.
+                        </p>
+                        <button onclick="openProjectModal(1)" class="inline-flex items-center gap-2 text-brand-lime font-medium hover:underline self-start">
+                            Analisar arquitetura
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 17L17 7M17 7H8M17 7V16"/>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <div class="md:pl-10 space-y-6 flex flex-col justify-between">
+                        <p class="text-gray-200 font-body leading-relaxed text-base sm:text-lg">
+                            Com o pipeline <strong class="text-brand-lime">Text-to-SQL com Guardrails</strong>, consultas em linguagem natural foram convertidas em queries otimizadas com <strong class="text-white">zero execução destrutiva</strong>.
+                        </p>
+                        <button onclick="openProjectModal(3)" class="inline-flex items-center gap-2 text-brand-lime font-medium hover:underline self-start">
+                            Analisar arquitetura
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 17L17 7M17 7H8M17 7V16"/>
+                            </svg>
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== METODOLOGIA (ACCORDION NUMERADO IDÊNTICO AO MODELO) ==================== -->
+        <section id="processo" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20">
+            <div class="flex flex-col md:flex-row md:items-center gap-6 mb-12">
+                <h2 class="inline-block self-start px-3 py-1 rounded-lg bg-brand-lime text-3xl sm:text-4xl font-bold tracking-tight">
+                    Processo de Desenvolvimento
+                </h2>
+                <p class="text-gray-700 font-body max-w-xl text-base sm:text-lg">
+                    Etapas estruturadas que sigo para transformar uma ideia em uma aplicação de IA Generativa confiável em produção.
+                </p>
+            </div>
+
+            <div class="space-y-6" id="accordion-container">
+                
+                <!-- Item 01 (Aberto por padrão em Verde Limão como na imagem) -->
+                <div class="accordion-item active card-brutal rounded-[36px] bg-brand-gray p-6 sm:p-10 transition-colors duration-300">
+                    <button type="button" class="accordion-header w-full flex items-center justify-between text-left gap-4">
+                        <div class="flex items-center gap-4 sm:gap-6">
+                            <span class="text-3xl sm:text-5xl font-bold">01</span>
+                            <span class="text-xl sm:text-2xl lg:text-3xl font-bold">Definição do Problema & Engenharia de Prompt</span>
+                        </div>
+                        <span class="accordion-icon w-11 h-11 sm:w-14 sm:h-14 rounded-full border border-brand-dark bg-brand-gray flex items-center justify-center shrink-0 text-2xl font-bold">
+                            −
+                        </span>
+                    </button>
+                    <div class="accordion-content border-t border-brand-dark mt-6">
+                        <p class="text-base sm:text-lg font-body text-brand-dark leading-relaxed">
+                            Mapeamento claro dos requisitos, definição de personas, estruturação de saídas em JSON Schema (Structured Outputs) e aplicação de técnicas como Few-Shot Prompting e Chain-of-Thought (CoT) para maximizar o raciocínio do modelo.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Item 02 -->
+                <div class="accordion-item card-brutal rounded-[36px] bg-brand-gray p-6 sm:p-10 transition-colors duration-300">
+                    <button type="button" class="accordion-header w-full flex items-center justify-between text-left gap-4">
+                        <div class="flex items-center gap-4 sm:gap-6">
+                            <span class="text-3xl sm:text-5xl font-bold">02</span>
+                            <span class="text-xl sm:text-2xl lg:text-3xl font-bold">Arquitetura de Contexto & Bases Vetoriais (RAG)</span>
+                        </div>
+                        <span class="accordion-icon w-11 h-11 sm:w-14 sm:h-14 rounded-full border border-brand-dark bg-brand-gray flex items-center justify-center shrink-0 text-2xl font-bold">
+                            +
+                        </span>
+                    </button>
+                    <div class="accordion-content border-t border-brand-dark mt-6">
+                        <p class="text-base sm:text-lg font-body text-brand-dark leading-relaxed">
+                            Ingestão e tratamento de dados proprietários, geração de embeddings de alta dimensionalidade e indexação em bancos vetoriais (ChromaDB, FAISS ou Pinecone) para ancorar as respostas em fatos reais.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Item 03 -->
+                <div class="accordion-item card-brutal rounded-[36px] bg-brand-gray p-6 sm:p-10 transition-colors duration-300">
+                    <button type="button" class="accordion-header w-full flex items-center justify-between text-left gap-4">
+                        <div class="flex items-center gap-4 sm:gap-6">
+                            <span class="text-3xl sm:text-5xl font-bold">03</span>
+                            <span class="text-xl sm:text-2xl lg:text-3xl font-bold">Integração de Ferramentas (Function Calling)</span>
+                        </div>
+                        <span class="accordion-icon w-11 h-11 sm:w-14 sm:h-14 rounded-full border border-brand-dark bg-brand-gray flex items-center justify-center shrink-0 text-2xl font-bold">
+                            +
+                        </span>
+                    </button>
+                    <div class="accordion-content border-t border-brand-dark mt-6">
+                        <p class="text-base sm:text-lg font-body text-brand-dark leading-relaxed">
+                            Capacitação dos modelos para interagir com APIs externas, executar consultas em bancos de dados, ler arquivos e tomar decisões autônomas em fluxos multi-etapas com LangGraph.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Item 04 -->
+                <div class="accordion-item card-brutal rounded-[36px] bg-brand-gray p-6 sm:p-10 transition-colors duration-300">
+                    <button type="button" class="accordion-header w-full flex items-center justify-between text-left gap-4">
+                        <div class="flex items-center gap-4 sm:gap-6">
+                            <span class="text-3xl sm:text-5xl font-bold">04</span>
+                            <span class="text-xl sm:text-2xl lg:text-3xl font-bold">Avaliação (Evals), Guardrails & Deploy</span>
+                        </div>
+                        <span class="accordion-icon w-11 h-11 sm:w-14 sm:h-14 rounded-full border border-brand-dark bg-brand-gray flex items-center justify-center shrink-0 text-2xl font-bold">
+                            +
+                        </span>
+                    </button>
+                    <div class="accordion-content border-t border-brand-dark mt-6">
+                        <p class="text-base sm:text-lg font-body text-brand-dark leading-relaxed">
+                            Testes automatizados com métricas de fidelidade (LLM-as-a-Judge), proteção contra Prompt Injection, cache semântico para redução de custos de tokens e disponibilização via interface web responsiva.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ==================== CONTATO & FOOTER ==================== -->
+        <section id="contato" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-20">
+            <div class="flex flex-col md:flex-row md:items-center gap-6 mb-12">
+                <h2 class="inline-block self-start px-3 py-1 rounded-lg bg-brand-lime text-3xl sm:text-4xl font-bold tracking-tight">
+                    Vamos Conversar
+                </h2>
+                <p class="text-gray-700 font-body max-w-xl text-base sm:text-lg">
+                    Interessado em colaborar em projetos de Inteligência Artificial ou trocar experiências sobre o curso? Envie uma mensagem!
+                </p>
+            </div>
+
+            <div class="rounded-[36px] bg-brand-gray p-8 sm:p-12 lg:p-14 border border-brand-dark">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                    <form id="contact-form" class="lg:col-span-7 space-y-5">
+                        <div class="flex flex-wrap gap-6 pb-2">
+                            <label class="inline-flex items-center gap-2.5 cursor-pointer">
+                                <input type="radio" name="assunto" value="projeto" checked class="w-5 h-5 accent-brand-dark">
+                                <span class="font-medium">Feedback sobre Projetos</span>
+                            </label>
+                            <label class="inline-flex items-center gap-2.5 cursor-pointer">
+                                <input type="radio" name="assunto" value="parceria" class="w-5 h-5 accent-brand-dark">
+                                <span class="font-medium">Networking / Oportunidades</span>
+                            </label>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium mb-1.5">Seu Nome</label>
+                            <input type="text" required placeholder="Ex: Ana Silva" class="w-full px-5 py-3.5 rounded-xl bg-white border border-brand-dark focus:outline-none focus:ring-2 focus:ring-brand-lime">
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium mb-1.5">E-mail*</label>
+                            <input type="email" required placeholder="voce@exemplo.com" class="w-full px-5 py-3.5 rounded-xl bg-white border border-brand-dark focus:outline-none focus:ring-2 focus:ring-brand-lime">
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium mb-1.5">Mensagem*</label>
+                            <textarea rows="4" required placeholder="Conte o que achou dos projetos ou deixe sua dúvida..." class="w-full px-5 py-3.5 rounded-xl bg-white border border-brand-dark focus:outline-none focus:ring-2 focus:ring-brand-lime"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full sm:w-auto px-10 py-4 rounded-2xl bg-brand-dark text-white font-medium text-lg hover:bg-brand-lime hover:text-brand-dark border border-brand-dark transition-all">
+                            Enviar Mensagem
+                        </button>
+
+                        <!-- Feedback de envio (substituindo alert) -->
+                        <div id="form-feedback" class="hidden p-4 rounded-xl bg-brand-lime border border-brand-dark text-brand-dark font-medium">
+                            Mensagem enviada com sucesso! Obrigado pelo contato.
+                        </div>
+                    </form>
+
+                    <!-- Arte decorativa lateral -->
+                    <div class="hidden lg:flex lg:col-span-5 justify-end">
+                        <svg class="w-72 h-72" viewBox="0 0 280 280" fill="none">
+                            <circle cx="140" cy="140" r="120" stroke="#191A23" stroke-width="1.5" stroke-dasharray="8 8"/>
+                            <path d="M140 20C140 86 194 140 260 140C194 140 140 194 140 260C140 194 86 140 20 140C86 140 140 86 140 20Z" fill="#191A23"/>
+                            <path d="M90 155C90 175 102 187 122 187C102 187 90 199 90 219C90 199 78 187 58 187C78 187 90 175 90 155Z" fill="#B9FF66" stroke="#191A23" stroke-width="2"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== FOOTER DARK ==================== -->
+    <footer class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="rounded-t-[36px] bg-brand-dark text-white p-8 sm:p-12 lg:p-14">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 pb-10 border-b border-gray-700">
+                <a href="#" class="flex items-center gap-2.5">
+                    <svg class="w-7 h-7 text-brand-lime" viewBox="0 0 36 36" fill="currentColor">
+                        <path d="M18 0C18 11.5 24.5 18 36 18C24.5 18 18 24.5 18 36C18 24.5 11.5 18 0 18C11.5 18 18 11.5 18 0Z"/>
+                    </svg>
+                    <span class="text-2xl font-bold">GenAI.Dev</span>
+                </a>
+
+                <div class="flex flex-wrap gap-6 text-gray-300 text-sm sm:text-base">
+                    <a href="#sobre" class="hover:text-brand-lime underline">Sobre</a>
+                    <a href="#projetos" class="hover:text-brand-lime underline">Projetos</a>
+                    <a href="#estudos" class="hover:text-brand-lime underline">Benchmarks</a>
+                    <a href="#processo" class="hover:text-brand-lime underline">Metodologia</a>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-sm text-gray-400">
+                <p>© 2026 Portfólio de Programação com IA Generativa. Todos os direitos reservados.</p>
+                <span class="px-3 py-1 rounded-md bg-brand-lime text-brand-dark font-semibold">
+                    Feito com IA Generativa & Código Limpo
+                </span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== MODAL DE DETALHES DO PROJETO ==================== -->
+    <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-xs p-4">
+        <div class="bg-white border-2 border-brand-dark shadow-brutal rounded-[32px] max-w-2xl w-full p-6 sm:p-8 relative max-h-[90vh] overflow-y-auto">
+            <button onclick="closeProjectModal()" aria-label="Fechar Modal" class="absolute top-6 right-6 w-10 h-10 rounded-full border border-brand-dark bg-brand-gray hover:bg-brand-lime flex items-center justify-center font-bold text-lg">
+                ✕
+            </button>
+
+            <span id="modal-badge" class="inline-block px-3 py-1 rounded-md bg-brand-lime text-sm font-bold mb-3">
+                Módulo 01
+            </span>
+            <h3 id="modal-title" class="text-2xl sm:text-3xl font-bold mb-3">Título do Projeto</h3>
+            <p id="modal-desc" class="text-gray-700 font-body leading-relaxed mb-6">
+                Descrição completa do projeto.
+            </p>
+
+            <div class="mb-6">
+                <h4 class="text-sm font-bold uppercase tracking-wider text-gray-500 mb-2">Tecnologias Aplicadas</h4>
+                <div id="modal-tags" class="flex flex-wrap gap-2"></div>
+            </div>
+
+            <div class="mb-6">
+                <div class="flex justify-between items-center mb-2">
+                    <h4 class="text-sm font-bold uppercase tracking-wider text-gray-500">Trecho da Implementação</h4>
+                    <button onclick="copySnippet()" id="copy-btn" class="text-xs px-3 py-1 rounded-lg border border-brand-dark bg-brand-gray hover:bg-brand-lime font-medium">
+                        Copiar código
+                    </button>
+                </div>
+                <pre class="bg-brand-dark text-brand-lime p-4 rounded-2xl text-xs sm:text-sm overflow-x-auto font-mono"><code id="modal-code"></code></pre>
+            </div>
+
+            <div class="flex justify-end">
+                <button onclick="closeProjectModal()" class="px-6 py-3 rounded-xl bg-brand-dark text-white font-medium hover:bg-brand-lime hover:text-brand-dark border border-brand-dark transition-colors">
+                    Fechar Visualização
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT INTERATIVO ==================== -->
+    <script>
+        // Dados completos dos 6 projetos do curso para o Modal
+        const projectsData = [
+            {
+                badge: "Módulo 01 • RAG & Embeddings",
+                title: "Assistente RAG para Documentação Técnica",
+                desc: "Sistema de Perguntas e Respostas ancorado em manuais PDF extensos. Utiliza divisão semântica de texto, geração de embeddings e busca por similaridade de cosseno para evitar alucinações e citar exatamente a página de origem.",
+                tags: ["Python", "LangChain", "ChromaDB", "Gemini API", "Streamlit"],
+                code: `# Pipeline RAG com citação de fontes
+retriever = vectorstore.as_retriever(search_kwargs={"k": 4})
+prompt = ChatPromptTemplate.from_template(
+    "Responda baseando-se APENAS no contexto:\\n{context}\\n\\nPergunta: {question}"
+)
+rag_chain = {"context": retriever, "question": RunnablePassthrough()} | prompt | llm`
+            },
+            {
+                badge: "Módulo 02 • Agentes Autônomos",
+                title: "Agente Code Reviewer Automatizado",
+                desc: "Agente inteligente integrado ao fluxo de Git que analisa diffs de código, identifica vulnerabilidades de segurança, sugere melhorias de complexidade algorítmica e gera comentários estruturados em Markdown.",
+                tags: ["Python", "Function Calling", "AST Parser", "GitHub Actions", "Structured Outputs"],
+                code: `# Definição de ferramenta para análise estática
+@tool
+def analyze_complexity(code_snippet: str) -> dict:
+    """Calcula complexidade ciclomática e aponta gargalos."""
+    return {"score": "A", "suggestions": ["Extrair função auxiliar na linha 42"]}
+
+agent = create_tool_calling_agent(llm, [analyze_complexity], review_prompt)`
+            },
+            {
+                badge: "Módulo 03 • IA Multimodal",
+                title: "Analisador Multimodal de Interfaces & Áudio",
+                desc: "Aplicação capaz de receber capturas de tela de wireframes e áudios explicativos simultaneamente, gerando especificações funcionais completas e protótipos de código front-end acessíveis.",
+                tags: ["Vision API", "Audio Transcription", "Prompt Chaining", "HTML/Tailwind"],
+                code: `# Requisição Multimodal combinando imagem e instrução
+response = model.generate_content([
+    "Converta este wireframe em componentes semânticos:",
+    wireframe_image,
+    audio_requirements_transcript
+])`
+            },
+            {
+                badge: "Módulo 04 • Dados & SQL",
+                title: "Text-to-SQL com Guardrails de Segurança",
+                desc: "Interface conversacional para bancos de dados relacionais. O modelo traduz perguntas de negócio em queries SQL otimizadas, passando por uma camada de validação AST que bloqueia comandos de escrita ou exclusão.",
+                tags: ["PostgreSQL", "SQLAlchemy", "Few-Shot Prompting", "Guardrails"],
+                code: `# Camada de segurança antes da execução no banco
+def validate_readonly_sql(query: str) -> bool:
+    forbidden = ["DROP", "DELETE", "UPDATE", "INSERT", "ALTER"]
+    return not any(word in query.upper() for word in forbidden)`
+            },
+            {
+                badge: "Módulo 05 • Sistemas Multi-Agentes",
+                title: "Orquestração Multi-Agentes de Pesquisa",
+                desc: "Arquitetura colaborativa onde três agentes especializados (Pesquisador, Crítico e Redator) trabalham em ciclo supervisionado para produzir relatórios técnicos aprofundados e verificados.",
+                tags: ["LangGraph", "State Machines", "Multi-Agent", "Web Search Tool"],
+                code: `# Grafo de estados entre agentes especialistas
+workflow = StateGraph(ResearchState)
+workflow.add_node("pesquisador", researcher_node)
+workflow.add_node("revisor", critic_node)
+workflow.add_edge("pesquisador", "revisor")`
+            },
+            {
+                badge: "Projeto Final • MLOps & Evals",
+                title: "Pipeline de Fine-Tuning & LLM-as-a-Judge",
+                desc: "Ajuste fino (LoRA) de modelo open-weights para classificação jurídica em português, acompanhado de suíte automatizada de avaliação comparando latência, custo por token e acurácia.",
+                tags: ["HuggingFace", "PEFT / LoRA", "PyTorch", "LLM Evals"],
+                code: `# Configuração LoRA eficiente em memória
+lora_config = LoraConfig(
+    r=16, lora_alpha=32,
+    target_modules=["q_proj", "v_proj"],
+    task_type="CAUSAL_LM"
+)`
+            }
+        ];
+
+        // 1. Menu Mobile Toggle
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Fechar menu mobile ao clicar em link
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // 2. Filtro de Projetos
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const projectCards = document.querySelectorAll('.project-card');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Atualizar estilo dos botões
+                filterBtns.forEach(b => {
+                    b.classList.remove('bg-brand-dark', 'text-white');
+                    b.classList.add('bg-white', 'text-brand-dark');
+                });
+                btn.classList.remove('bg-white', 'text-brand-dark');
+                btn.classList.add('bg-brand-dark', 'text-white');
+
+                const filter = btn.getAttribute('data-filter');
+                projectCards.forEach(card => {
+                    if (filter === 'all' || card.getAttribute('data-category') === filter) {
+                        card.style.display = 'flex';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // 3. Accordion da Metodologia (estilo idêntico ao da imagem)
+        const accordionHeaders = document.querySelectorAll('.accordion-header');
+        accordionHeaders.forEach(header => {
+            header.addEventListener('click', () => {
+                const item = header.parentElement;
+                const icon = header.querySelector('.accordion-icon');
+                const isActive = item.classList.contains('active');
+
+                // Fecha todos os outros
+                document.querySelectorAll('.accordion-item').forEach(el => {
+                    el.classList.remove('active');
+                    el.querySelector('.accordion-icon').textContent = '+';
+                });
+
+                // Abre o clicado se não estava ativo
+                if (!isActive) {
+                    item.classList.add('active');
+                    icon.textContent = '−';
+                }
+            });
+        });
+
+        // 4. Controle do Modal de Projetos
+        const modal = document.getElementById('project-modal');
+        function openProjectModal(index) {
+            const proj = projectsData[index];
+            document.getElementById('modal-badge').textContent = proj.badge;
+            document.getElementById('modal-title').textContent = proj.title;
+            document.getElementById('modal-desc').textContent = proj.desc;
+            document.getElementById('modal-code').textContent = proj.code;
+
+            const tagsContainer = document.getElementById('modal-tags');
+            tagsContainer.innerHTML = '';
+            proj.tags.forEach(tag => {
+                const span = document.createElement('span');
+                span.className = 'px-3 py-1 rounded-full border border-brand-dark bg-brand-gray text-xs font-semibold';
+                span.textContent = tag;
+                tagsContainer.appendChild(span);
+            });
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeProjectModal() {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        // Fechar modal clicando fora
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeProjectModal();
+        });
+
+        // Copiar trecho de código com fallback seguro
+        function copySnippet() {
+            const codeText = document.getElementById('modal-code').textContent;
+            const textarea = document.createElement('textarea');
+            textarea.value = codeText;
+            document.body.appendChild(textarea);
+            textarea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textarea);
+
+            const copyBtn = document.getElementById('copy-btn');
+            copyBtn.textContent = 'Copiado!';
+            setTimeout(() => copyBtn.textContent = 'Copiar código', 2000);
+        }
+
+        // 5. Envio do Formulário de Contato
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const feedback = document.getElementById('form-feedback');
+            feedback.classList.remove('hidden');
+            this.reset();
+            setTimeout(() => feedback.classList.add('hidden'), 5000);
+        });
+    </script>
+</body>
+</html>
